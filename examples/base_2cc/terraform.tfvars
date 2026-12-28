@@ -114,6 +114,8 @@
 ##     Note: Customers should NOT be hard coding AMI IDs as Zscaler recommendation is to always be deploying/running the latest version.
 ##           Leave this variable commented out unless you are absolutely certain why/that you need to set it and only temporarily.
 
+##     eusc-de-east-1 uses ami-073a9f91c2fa1924e automatically when ami_id is left commented out.
+
 #ami_id                                     = ["ami-123456789"]
 
 ## 17. By default, terraform will configure Cloud Connector with EBS encryption enabled.

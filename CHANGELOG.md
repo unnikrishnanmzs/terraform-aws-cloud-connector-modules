@@ -4,6 +4,7 @@ ENHANCEMENTS:
 * add support for the AWS European Sovereign Cloud (`eusc-de-east-1`, partition `aws-eusc`)
     - lift the AWS provider upper bound in all examples (`<= 5.49.0`) and modules (`~> 5.32`) to `>= 5.32`. Provider 5.49.0 rejects the `eusc-de-east-1` region; use 6.29.0 or later for the Auto Scaling examples
     - Cloud Connector examples: the Marketplace AMI lookup (`data.aws_ami.cloudconnector`) is only evaluated when `ami_id` is not set, so an AMI that is not a Marketplace image can be used (used for `eusc-de-east-1`)
+    - Cloud Connector examples: use `ami-073a9f91c2fa1924e` in `eusc-de-east-1` when `ami_id` is not set
     - `zsec`: add `eusc-de-east-1` to the region list and use the `aws-eusc` partition for the MFA session token ARN
     - `cc_gwlb` output: the SSM Session Manager hint uses `var.aws_region` instead of a hard-coded `us-east-1`
 

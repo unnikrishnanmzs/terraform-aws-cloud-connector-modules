@@ -117,10 +117,17 @@ resource "local_file" "user_data_file" {
 
 
 ################################################################################
+# eusc-de-east-1 has no Marketplace listing: use a fixed AMI when ami_id is not set
+################################################################################
+locals {
+  cc_ami_id = contains(var.ami_id, "") && var.aws_region == "eusc-de-east-1" ? ["ami-073a9f91c2fa1924e"] : var.ami_id
+}
+
+################################################################################
 # Locate Latest CC AMI by product code
 ################################################################################
 data "aws_ami" "cloudconnector" {
-  count       = contains(var.ami_id, "") ? 1 : 0
+  count       = contains(local.cc_ami_id, "") ? 1 : 0
   most_recent = true
 
   filter {
@@ -147,7 +154,7 @@ module "cc_asg" {
   iam_instance_profile               = module.cc_iam.iam_instance_profile_id
   mgmt_security_group_id             = module.cc_sg.mgmt_security_group_id
   service_security_group_id          = module.cc_sg.service_security_group_id
-  ami_id                             = contains(var.ami_id, "") ? [data.aws_ami.cloudconnector[0].id] : var.ami_id
+  ami_id                             = contains(local.cc_ami_id, "") ? [data.aws_ami.cloudconnector[0].id] : local.cc_ami_id
   ebs_volume_type                    = var.ebs_volume_type
   ebs_encryption_enabled             = var.ebs_encryption_enabled
   byo_kms_key_alias                  = var.byo_kms_key_alias

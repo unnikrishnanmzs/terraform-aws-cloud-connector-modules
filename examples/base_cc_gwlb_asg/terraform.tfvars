@@ -113,6 +113,8 @@
 ##
 ##           This variable is supplied as a list, but only a single/the first AMI in the list is used by the launch template.
 
+##     eusc-de-east-1 uses ami-073a9f91c2fa1924e automatically when ami_id is left commented out.
+
 #ami_id                                     = ["ami-123456789"]
 
 ## 19. By default, GWLB deployments are configured as zonal. Uncomment if you want to enable cross-zone load balancing
