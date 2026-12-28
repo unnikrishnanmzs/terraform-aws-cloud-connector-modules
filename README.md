@@ -22,7 +22,9 @@ cloud (VPC). The [examples](examples/) directory contains complete automation sc
 The AWS Terraform scripts leverage Terraform v1.1.9 which includes full binary and provider support for macOS M1 chips, but any Terraform
 version 0.13.7 should be generally supported.
 
--   provider registry.terraform.io/hashicorp/aws v5.49.x (minimum 5.32.0)
+-   provider registry.terraform.io/hashicorp/aws (minimum 5.32.0)
+    - AWS European Sovereign Cloud (`eusc-de-east-1`) needs a provider that knows the region: 5.49.0 rejects it, 5.100.0 and 6.x accept it.
+      Use 6.29.0 or later for the Auto Scaling examples (earlier versions fail `aws_lambda_permission` and `aws_cloudwatch_event_rule` region validation in EUSC).
 -   provider registry.terraform.io/hashicorp/random v3.3.x
 -   provider registry.terraform.io/hashicorp/local v2.2.x
 -   provider registry.terraform.io/hashicorp/null v3.1.x

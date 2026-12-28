@@ -123,6 +123,7 @@ resource "local_file" "user_data_file" {
 # Locate Latest CC AMI by product code
 ################################################################################
 data "aws_ami" "cloudconnector" {
+  count       = contains(var.ami_id, "") ? 1 : 0
   most_recent = true
 
   filter {
@@ -138,7 +139,7 @@ data "aws_ami" "cloudconnector" {
 module "cc_vm" {
   source                             = "../../modules/terraform-zscc-ccvm-aws"
   cc_count                           = var.cc_count
-  ami_id                             = contains(var.ami_id, "") ? [data.aws_ami.cloudconnector.id] : var.ami_id
+  ami_id                             = contains(var.ami_id, "") ? [data.aws_ami.cloudconnector[0].id] : var.ami_id
   name_prefix                        = var.name_prefix
   resource_tag                       = random_string.suffix.result
   global_tags                        = local.global_tags

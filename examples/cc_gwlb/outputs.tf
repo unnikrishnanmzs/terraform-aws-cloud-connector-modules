@@ -37,7 +37,7 @@ CLOUD CONNECTOR IAM Role ARNs:
 ${join("\n", module.cc_iam.iam_instance_profile_arn)}
 
 SSH to Cloud Connectors (via SSM Session Manager):
-${join("\n", formatlist("aws ssm start-session --target %s --region us-east-1", module.cc_vm.id))}
+${join("\n", formatlist("aws ssm start-session --target %s --region ${startswith(var.aws_region, "eusc-") ? var.aws_region : "us-east-1"}",module.cc_vm.id))}
 
 
 VPC:         

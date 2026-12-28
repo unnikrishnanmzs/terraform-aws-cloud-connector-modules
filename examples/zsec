@@ -213,6 +213,7 @@ first_run="yes"
         "eu-west-1"
         "eu-west-2"
         "eu-west-3"
+        "eusc-de-east-1"
         "il-central-1"
         "me-central-1"
         "me-south-1"
@@ -235,6 +236,8 @@ first_run="yes"
                         aws_partition="aws-cn"
                     elif [[ "$aws_region" == "us-gov"* ]]; then
                         aws_partition="aws-us-gov"
+                    elif [[ "$aws_region" == "eusc-"* ]]; then
+                        aws_partition="aws-eusc"
                     else
                         aws_partition="aws"
                     fi  
@@ -1894,6 +1897,8 @@ if [[ $first_run != "yes" ]]; then
             aws_partition="aws-cn"
         elif [[ "$AWS_DEFAULT_REGION" == "us-gov"* ]]; then
             aws_partition="aws-us-gov"
+        elif [[ "$AWS_DEFAULT_REGION" == "eusc-"* ]]; then
+            aws_partition="aws-eusc"
         else
             aws_partition="aws"
         fi

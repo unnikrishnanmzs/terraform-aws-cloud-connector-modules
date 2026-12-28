@@ -12,6 +12,8 @@
 5. Subscribe and accept terms of using Amazon Linux 2 AMI (for base deployments with workloads + bastion) at [this link](https://aws.amazon.com/marketplace/pp/prodview-zc4x2k7vt6rpu)
 6. Subscribe and accept terms of using Zscaler Cloud Connector image at [this link](https://aws.amazon.com/marketplace/pp/prodview-cvzx4oiv7oljm). For China marketplace deployments, use [this link](https://awsmarketplace.amazonaws.cn/marketplace/pp/prodview-d2em5t67apisy).
 
+**AWS European Sovereign Cloud (`eusc-de-east-1`)**: the Cloud Connector AMI is not looked up by Marketplace product code. Make the AMI available in your account and set its ID with the `ami_id` variable (for example `ami_id = ["ami-123456789"]` in `terraform.tfvars`). The Marketplace lookup is skipped when `ami_id` is set.
+
 ### Zscaler requirements
 7. A valid Zscaler Cloud Connector provisioning URL generated from the Cloud Connector Portal
 8. Zscaler Cloud Connector Credentials (api key, username, password) are stored in AWS Secrets Manager
